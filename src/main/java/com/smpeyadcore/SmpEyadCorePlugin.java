@@ -490,8 +490,8 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
     }
 
     public void openWorthListChestGui(Player player, int page) {
-        List> entries = new ArrayList<>(sellWorthMap.entrySet());
-        entries.sort(java.util.Map.Entry.comparingByKey(Comparator.comparing(Enum::name)));
+        java.util.List<java.util.Map.Entry<Material, Double>> entries = new java.util.ArrayList<>(sellWorthMap.entrySet());
+        entries.sort(java.util.Comparator.comparing(e -> e.getKey().name()));
 
         int pageSize = 45;
         int totalPages = Math.max(1, (int) Math.ceil((double) entries.size() / pageSize));
@@ -510,33 +510,13 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
             ItemStack stack = new ItemStack(entry.getKey());
             ItemMeta meta = stack.getItemMeta();
             if (meta != null) {
-                java.util.List<Component> lore = new ArrayList<>();
+                java.util.List<Component> lore = new java.util.ArrayList<>();
                 lore.add(Component.text("Sell Worth: $" + formatMoney(entry.getValue()), NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false));
                 lore.add(Component.text("Item: " + entry.getKey().name(), NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
                 meta.lore(lore);
                 stack.setItemMeta(meta);
             }
             inv.setItem(i - start, stack);
-        }
-
-        if (validPage > 0) {
-            ItemStack prev = new ItemStack(Material.ARROW);
-            ItemMeta pMeta = prev.getItemMeta();
-            if (pMeta != null) {
-                pMeta.displayName(Component.text("Previous Page", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-                prev.setItemMeta(pMeta);
-            }
-            inv.setItem(45, prev);
-        }
-
-        if (validPage + 1 < totalPages) {
-            ItemStack next = new ItemStack(Material.ARROW);
-            ItemMeta nMeta = next.getItemMeta();
-            if (nMeta != null) {
-                nMeta.displayName(Component.text("Next Page", NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false));
-                next.setItemMeta(nMeta);
-            }
-            inv.setItem(53, next);
         }
 
         player.openInventory(inv);
