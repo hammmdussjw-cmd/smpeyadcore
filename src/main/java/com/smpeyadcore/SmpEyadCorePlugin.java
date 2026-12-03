@@ -15,6 +15,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.milkbowl.vault.economy.Economy;
+import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -698,7 +699,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
 
     private void registerAllCommands() {
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, registrar -> {
-            registerCommand(registrar, "worth", (sender, args) -> {
+            registerCommand(registrar.registrar(), "worth", (sender, args) -> {
                 if (args.length == 0) {
                     if (sender instanceof Player p) {
                         ItemStack hand = p.getInventory().getItemInMainHand();
@@ -733,31 +734,31 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 sender.sendMessage(miniMessage.deserialize("<green>Set <aqua>" + mat.name() + " <green>sell worth to <yellow>$" + formatMoney(parsed)));
             });
 
-            registerCommand(registrar, "worthlist", (sender, args) -> {
+            registerCommand(registrar.registrar(), "worthlist", (sender, args) -> {
                 if (sender instanceof Player p) {
                     openWorthListChestGui(p, 0);
                 }
             });
 
-            registerCommand(registrar, "sell", (sender, args) -> {
+            registerCommand(registrar.registrar(), "sell", (sender, args) -> {
                 if (sender instanceof Player p) {
                     openSellChestGui(p);
                 }
             });
 
-            registerCommand(registrar, "shop", (sender, args) -> {
+            registerCommand(registrar.registrar(), "shop", (sender, args) -> {
                 if (sender instanceof Player p) {
                     openShopChestGui(p);
                 }
             });
 
-            registerCommand(registrar, "kits", (sender, args) -> {
+            registerCommand(registrar.registrar(), "kits", (sender, args) -> {
                 if (sender instanceof Player p) {
                     openKitsChestGui(p);
                 }
             });
 
-            registerCommand(registrar, "kit", (sender, args) -> {
+            registerCommand(registrar.registrar(), "kit", (sender, args) -> {
                 if (sender instanceof Player p) {
                     if (args.length == 0) {
                         openKitsChestGui(p);
@@ -767,7 +768,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 }
             });
 
-            registerCommand(registrar, "stats", (sender, args) -> {
+            registerCommand(registrar.registrar(), "stats", (sender, args) -> {
                 if (sender instanceof Player p) {
                     Player target = args.length > 0 ? Bukkit.getPlayer(args[0]) : p;
                     if (target == null) {
@@ -778,7 +779,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 }
             });
 
-            registerCommand(registrar, "profile", (sender, args) -> {
+            registerCommand(registrar.registrar(), "profile", (sender, args) -> {
                 if (sender instanceof Player p) {
                     Player target = args.length > 0 ? Bukkit.getPlayer(args[0]) : p;
                     if (target == null) {
@@ -789,13 +790,13 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 }
             });
 
-            registerCommand(registrar, "bal", (sender, args) -> {
+            registerCommand(registrar.registrar(), "bal", (sender, args) -> {
                 if (sender instanceof Player p) {
                     p.sendMessage(miniMessage.deserialize("<gray>Balance: <green>$" + formatMoney(getBalance(p))));
                 }
             });
 
-            registerCommand(registrar, "pay", (sender, args) -> {
+            registerCommand(registrar.registrar(), "pay", (sender, args) -> {
                 if (!(sender instanceof Player p)) return;
                 if (args.length < 2) {
                     p.sendMessage(miniMessage.deserialize("<red>Usage: /pay <player> <amount>"));
@@ -813,7 +814,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 target.sendMessage(miniMessage.deserialize("<green>Received <yellow>$" + formatMoney(amt) + " <green>from <aqua>" + p.getName()));
             });
 
-            registerCommand(registrar, "spawn", (sender, args) -> {
+            registerCommand(registrar.registrar(), "spawn", (sender, args) -> {
                 if (sender instanceof Player p) {
                     World w = Bukkit.getWorlds().get(0);
                     Location loc = w.getSpawnLocation();
@@ -821,14 +822,14 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 }
             });
 
-            registerCommand(registrar, "setspawn", (sender, args) -> {
+            registerCommand(registrar.registrar(), "setspawn", (sender, args) -> {
                 if (sender instanceof Player p && (p.isOp() || p.hasPermission("smpeyadcore.setspawn"))) {
                     p.getWorld().setSpawnLocation(p.getLocation());
                     p.sendMessage(miniMessage.deserialize("<green>Spawn location updated!"));
                 }
             });
 
-            registerCommand(registrar, "rtp", (sender, args) -> {
+            registerCommand(registrar.registrar(), "rtp", (sender, args) -> {
                 if (!(sender instanceof Player p)) return;
                 long cd = getConfig().getInt("teleport.rtp-cooldown-seconds", 30) * 1000L;
                 long now = System.currentTimeMillis();
@@ -851,7 +852,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 startTeleportWithWarmup(p, target, "Random Location");
             });
 
-            registerCommand(registrar, "tpa", (sender, args) -> {
+            registerCommand(registrar.registrar(), "tpa", (sender, args) -> {
                 if (!(sender instanceof Player p)) return;
                 if (args.length < 1) {
                     p.sendMessage(miniMessage.deserialize("<red>Usage: /tpa <player>"));
@@ -867,7 +868,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 target.sendMessage(miniMessage.deserialize("<aqua>" + p.getName() + " <yellow>wants to teleport to you. Type <green>/tpaccept <yellow>or <red>/tpdeny"));
             });
 
-            registerCommand(registrar, "tpahere", (sender, args) -> {
+            registerCommand(registrar.registrar(), "tpahere", (sender, args) -> {
                 if (!(sender instanceof Player p)) return;
                 if (args.length < 1) {
                     p.sendMessage(miniMessage.deserialize("<red>Usage: /tpahere <player>"));
@@ -883,7 +884,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 target.sendMessage(miniMessage.deserialize("<aqua>" + p.getName() + " <yellow>wants you to teleport to them. Type <green>/tpaccept <yellow>or <red>/tpdeny"));
             });
 
-            registerCommand(registrar, "tpaccept", (sender, args) -> {
+            registerCommand(registrar.registrar(), "tpaccept", (sender, args) -> {
                 if (!(sender instanceof Player p)) return;
                 PendingTpa req = tpaRequests.remove(p.getUniqueId());
                 if (req == null || System.currentTimeMillis() > req.expiresAt()) {
@@ -903,7 +904,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 p.sendMessage(miniMessage.deserialize("<green>Teleport request accepted."));
             });
 
-            registerCommand(registrar, "tpdeny", (sender, args) -> {
+            registerCommand(registrar.registrar(), "tpdeny", (sender, args) -> {
                 if (!(sender instanceof Player p)) return;
                 PendingTpa removed = tpaRequests.remove(p.getUniqueId());
                 if (removed != null) {
@@ -913,7 +914,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 }
             });
 
-            registerCommand(registrar, "afk", (sender, args) -> {
+            registerCommand(registrar.registrar(), "afk", (sender, args) -> {
                 if (!(sender instanceof Player p)) return;
                 if (afkPlayers.contains(p.getUniqueId())) {
                     afkPlayers.remove(p.getUniqueId());
@@ -927,7 +928,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 }
             });
 
-            registerCommand(registrar, "keyall", (sender, args) -> {
+            registerCommand(registrar.registrar(), "keyall", (sender, args) -> {
                 if (args.length > 0 && args[0].equalsIgnoreCase("drop") && (sender.isOp() || sender.hasPermission("smpeyadcore.keyall.admin"))) {
                     executeKeyAllDrop();
                     sender.sendMessage(miniMessage.deserialize("<green>Dropped KeyAll keys now!"));
@@ -936,7 +937,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 sender.sendMessage(miniMessage.deserialize("<gold>Keyall : <yellow>" + formatKeyallTimer()));
             });
 
-            registerCommand(registrar, "eyadcore", (sender, args) -> {
+            registerCommand(registrar.registrar(), "eyadcore", (sender, args) -> {
                 if (args.length > 0 && args[0].equalsIgnoreCase("reload") && (sender.isOp() || sender.hasPermission("smpeyadcore.admin"))) {
                     reloadConfig();
                     loadWorthPrices();
@@ -946,7 +947,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
                 sender.sendMessage(miniMessage.deserialize("<gradient:#a855f7:#38bdf8><bold>smpeyadcore</bold></gradient> <gray>v1.0.0-SNAPSHOT | Keyall : <yellow>" + formatKeyallTimer()));
             });
 
-            registerCommand(registrar, "help", (sender, args) -> {
+            registerCommand(registrar.registrar(), "help", (sender, args) -> {
                 sender.sendMessage(miniMessage.deserialize("<gold><bold>smpeyadcore Commands:</bold> <gray>/worth, /worthlist, /sell, /shop, /kits, /stats, /profile, /bal, /pay, /spawn, /rtp, /tpa, /tpahere, /tpaccept, /tpdeny, /afk, /keyall, /eyadcore"));
             });
         });
