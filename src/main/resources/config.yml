@@ -1,0 +1,61 @@
+server-name:
+  display: "<gradient:#a855f7:#38bdf8><bold>EYAD SMP</bold></gradient>"
+  plain: "EYAD SMP"
+
+teleport:
+  warmup-seconds: 5
+  rtp-cooldown-seconds: 30
+  rtp-min-radius: 100
+  rtp-max-radius: 5000
+
+keyall:
+  enabled: true
+  every-minutes: 15
+  crate-name: "common"
+  keys-each-time: 1
+  remaining-seconds: 900
+
+afk:
+  reward-interval-seconds: 60
+  shard-reward: 1
+
+features:
+  upright-deepslate: true
+  key-all: true
+  smart-clear: true
+  anti-xray: true
+  chat-hover: true
+  koth: false
+  skills: true
+  bounty: true
+  boss-event: true
+  auction-house: true
+  orders: true
+  shard-shop: true
+  shop: true
+  shop-tools-armor: true
+  random-teleport: true
+  random-spawn: true
+  rtp-queue: true
+  trade: true
+  duels: false
+  fast-crystals: true
+  totem-explosion-settings: true
+  fast-hoppers: true
+
+scoreboard:
+  enabled: true
+  title: "<server_name>"
+  lines:
+    - "<gray>Rank: <white>%luckperms_prefix%"
+    - "<gray>Money: <green>$<white>%vault_eco_balance_formatted%"
+    - "<gray>Shards: <light_purple><white>%smpeyadcore_shards%"
+    - "<gray>Kills: <red><white>%statistic_player_kills%"
+    - "<gray>Deaths: <dark_red><white>%statistic_deaths%"
+    - "<gray>Time: <aqua><white>%smpeyadcore_playtime%"
+    - "<gold>Keyall : <yellow><keyall_time>"
+
+enderchest:
+  double-chest: true
+  show-shulker-preview: true
+  show-worth-hover: true

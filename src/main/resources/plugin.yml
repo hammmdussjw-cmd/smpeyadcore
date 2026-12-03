@@ -1,0 +1,176 @@
+name: smpeyadcore
+version: '1.0.0-SNAPSHOT'
+main: com.smpeyadcore.SmpEyadCorePlugin
+api-version: '1.21'
+author: Eyad
+description: smpeyadcore Paper 1.21.11 plugin with Dialog API, Chest GUIs, Economy, Ranks, Crates, and Moderation.
+softdepend:
+  - LuckPerms
+  - Vault
+  - PlaceholderAPI
+  - LPC
+  - floodgate
+
+commands:
+  help:
+    description: Show all commands and their features
+    aliases: [commands]
+  settings:
+    description: Open player settings Dialog
+  ranks:
+    description: Manage ranks via Dialog
+  features:
+    description: Toggle server features via Dialog
+  servername:
+    description: Customize server display name and color
+  lbsettings:
+    description: Customize leaderboards and scoreboard
+    aliases: [boardsettings]
+  shop:
+    description: Open item shop Chest GUI
+  sell:
+    description: Open sell items Chest GUI using worth prices
+  shopadmin:
+    description: Edit shop and prices via Dialog
+  shardshop:
+    description: Open Shard Shop Dialog
+  worth:
+    description: Check or set item sell worth
+  worthlist:
+    description: View item sell prices in paginated Double Chest GUI
+  stats:
+    description: View player stats via Dialog
+  profile:
+    description: View player profile via Dialog
+  bal:
+    description: Check balance
+    aliases: [balance, money]
+  baltop:
+    description: Top money balances
+    aliases: [moneytop]
+  pay:
+    description: Pay another player
+  eco:
+    description: Economy admin command
+    aliases: [economy]
+  ah:
+    description: Open Auction House
+    aliases: [auction, auctionhouse]
+  bounty:
+    description: Manage bounties
+    aliases: [bounties]
+  order:
+    description: Manage orders
+    aliases: [orders]
+  kit:
+    description: Claim a kit
+  kits:
+    description: Open kits Chest GUI
+  hevents:
+    description: View server events
+  key:
+    description: Key info command
+    aliases: [keys]
+  keyall:
+    description: Configure and manage KeyAll via Dialog
+  hcrate:
+    description: Hologram crate info
+    aliases: [hcrates]
+  crate:
+    description: Crate management and keys
+  amethysttool:
+    description: Custom Amethyst/Crystal tools
+    aliases: [amethysttools, atools, crystaltools]
+  afk:
+    description: Toggle AFK mode
+  afkspawn:
+    description: Teleport to AFK zone with 5s warmup
+  home:
+    description: Teleport to home with 5s warmup
+  delhome:
+    description: Delete a home
+  msg:
+    description: Send private message
+    aliases: [m]
+  announce:
+    description: Broadcast server announcement
+    aliases: [am]
+  action:
+    description: Send actionbar message
+  blocksettings:
+    description: Configure block settings
+  chat:
+    description: Chat utilities
+  clear:
+    description: Clear inventory or chat
+  cn:
+    description: Chat name / formatting command
+  feature:
+    description: Toggle a single feature
+  hoppers:
+    description: Hopper settings
+    aliases: [hopperspeed, hopperspeeds]
+  hvanish:
+    description: Toggle vanish
+  inv:
+    description: Inventory utilities
+  lag:
+    description: Check server performance and TPS
+  lb:
+    description: View leaderboards
+    aliases: [leaderboard, leaderboards]
+  hist:
+    description: View player history
+    aliases: [history]
+  adminmode:
+    description: Toggle admin mode
+  adminpanel:
+    description: Open admin panel Dialog
+  alts:
+    description: Check alternate accounts
+  ban:
+    description: Ban a player
+  banip:
+    description: Ban an IP address
+  banlist:
+    description: View ban list
+  checkban:
+    description: Check ban status
+  checkmute:
+    description: Check mute status
+  eban:
+    description: Enhanced ban command
+  freeze:
+    description: Freeze a player
+  ipban:
+    description: IP ban a player
+  jail:
+    description: Jail a player
+  jailreset:
+    description: Reset jail location
+  kick:
+    description: Kick a player
+  mute:
+    description: Mute a player
+  openinv:
+    description: Open player inventory
+  invsee:
+    description: Inspect player inventory
+  copyinv:
+    description: Copy player inventory
+  spawn:
+    description: Teleport to spawn with 5s warmup
+  setspawn:
+    description: Set server spawn location
+  tpa:
+    description: Request teleport to player with 5s warmup
+  tpahere:
+    description: Request player teleport to you with 5s warmup
+  tpaccept:
+    description: Accept teleport request
+  tpdeny:
+    description: Deny teleport request
+  rtp:
+    description: Random teleport with 5s warmup
+  eyadcore:
+    description: smpeyadcore main and reload command
