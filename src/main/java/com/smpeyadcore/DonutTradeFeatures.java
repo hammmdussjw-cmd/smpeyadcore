@@ -222,6 +222,7 @@ public class DonutTradeFeatures implements Listener, CommandExecutor {
         String key = locationKey(block.getLocation());
 final var final_key = key;
 final var final_block = block;
+            SpawnerStorage storage = spawnerStorages.get(key);
 final var final_storage = storage;
 final var final_type = type;
         SpawnerStorage final_storage = spawnerStorages.computeIfAbsent(final_key, k -> new SpawnerStorage(final_block.getLocation(), final_type, 0));
