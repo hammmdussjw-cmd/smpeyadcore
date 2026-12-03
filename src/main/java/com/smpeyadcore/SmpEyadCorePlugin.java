@@ -93,6 +93,12 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
         this.keyallRemainingSeconds = Math.max(10, getConfig().getInt("keyall.remaining-seconds", 900));
 
         getServer().getPluginManager().registerEvents(this, this);
+        ShopDropGuard shopDropGuard = new ShopDropGuard(this);
+        getServer().getPluginManager().registerEvents(shopDropGuard, this);
+        if (getCommand("shop") != null) {
+            getCommand("shop").setExecutor(shopDropGuard);
+        }
+
         DonutTradeFeatures donutTradeFeatures = new DonutTradeFeatures(this);
         getServer().getPluginManager().registerEvents(donutTradeFeatures, this);
         if (getCommand("trade") != null) {

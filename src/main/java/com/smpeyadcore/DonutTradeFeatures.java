@@ -27,6 +27,7 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -41,8 +42,6 @@ public class DonutTradeFeatures implements Listener, CommandExecutor {
     private final NamespacedKey spawnerCountKey;
 
     private final Map<String, SpawnerStorage> spawnerStorages = new HashMap<>();
-    private final Map<UUID, String> openSpawnerMenus = new HashMap<>();
-
     private final Map<UUID, UUID> pendingRequests = new HashMap<>();
     private final Map<UUID, TradeSession> activeSessions = new HashMap<>();
 
@@ -221,8 +220,7 @@ public class DonutTradeFeatures implements Listener, CommandExecutor {
         }
 
         String key = locationKey(block.getLocation());
-final var final_type = type;
-        SpawnerStorage storage = spawnerStorages.computeIfAbsent(key, k -> new SpawnerStorage(block.getLocation(), final_type, 0));
+        SpawnerStorage storage = spawnerStorages.computeIfAbsent(key, k -> new SpawnerStorage(block.getLocation(), type, 0));
         storage.entityType = type;
         storage.stackSize += addedCount;
     }
@@ -255,7 +253,13 @@ final var final_type = type;
     }
 
     private void openSpawnerGui(Player player, String key, SpawnerStorage storage) {
-        Inventory inv = Bukkit.createInventory(null, 27, Component.text(formatEnumName(storage.entityType.name()) + " Spawner (x" + storage.stackSize + ")"));
+        SpawnerMenuHolder holder = new SpawnerMenuHolder(key);
+        Inventory inv = Bukkit.createInventory(
+                holder,
+                27,
+                Component.text(formatEnumName(storage.entityType.name()) + " Spawner (x" + storage.stackSize + ")")
+        );
+        holder.setInventory(inv);
 
         int totalItems = storage.storedDrops.values().stream().mapToInt(Integer::intValue).sum();
         double totalMoney = 0.0;
@@ -296,7 +300,6 @@ final var final_type = type;
         inv.setItem(13, infoBtn);
         inv.setItem(15, sellBtn);
 
-        openSpawnerMenus.put(player.getUniqueId(), key);
         player.openInventory(inv);
     }
 
@@ -305,37 +308,39 @@ final var final_type = type;
         if (!(event.getWhoClicked() instanceof Player player)) {
             return;
         }
-        String key = openSpawnerMenus.get(player.getUniqueId());
-        if (key == null) {
+        Inventory top = event.getView().getTopInventory();
+        if (!(top.getHolder() instanceof SpawnerMenuHolder holder)) {
             return;
         }
-        if (event.getView().title().toString().contains("Spawner")) {
-            event.setCancelled(true);
-            SpawnerStorage storage = spawnerStorages.get(key);
-            if (storage == null) {
-                player.closeInventory();
-                return;
+        event.setCancelled(true);
+        if (event.getClickedInventory() == null || !event.getClickedInventory().equals(top)) {
+            return;
+        }
+
+        SpawnerStorage storage = spawnerStorages.get(holder.locationKey);
+        if (storage == null) {
+            player.closeInventory();
+            return;
+        }
+        int slot = event.getRawSlot();
+        if (slot == 11) {
+            giveOrDropMap(player, storage.storedDrops);
+            storage.storedDrops.clear();
+            player.sendMessage(Component.text("Collected all spawner drops.", NamedTextColor.GREEN));
+            openSpawnerGui(player, holder.locationKey, storage);
+        } else if (slot == 15) {
+            double payout = 0.0;
+            for (Map.Entry<Material, Integer> e : storage.storedDrops.entrySet()) {
+                payout += e.getValue() * getItemUnitPrice(e.getKey());
             }
-            int slot = event.getRawSlot();
-            if (slot == 11) {
-                giveOrDropMap(player, storage.storedDrops);
-                storage.storedDrops.clear();
-                player.sendMessage(Component.text("Collected all spawner drops.", NamedTextColor.GREEN));
-                openSpawnerGui(player, key, storage);
-            } else if (slot == 15) {
-                double payout = 0.0;
-                for (Map.Entry<Material, Integer> e : storage.storedDrops.entrySet()) {
-                    payout += e.getValue() * getItemUnitPrice(e.getKey());
-                }
-                storage.storedDrops.clear();
-                if (payout > 0.0) {
-                    givePlayerMoney(player, payout);
-                    player.sendMessage(Component.text("Sold spawner drops for $" + String.format(Locale.US, "%.2f", payout), NamedTextColor.GOLD));
-                } else {
-                    player.sendMessage(Component.text("No stored drops to sell.", NamedTextColor.RED));
-                }
-                openSpawnerGui(player, key, storage);
+            storage.storedDrops.clear();
+            if (payout > 0.0) {
+                givePlayerMoney(player, payout);
+                player.sendMessage(Component.text("Sold spawner drops for $" + String.format(Locale.US, "%.2f", payout), NamedTextColor.GOLD));
+            } else {
+                player.sendMessage(Component.text("No stored drops to sell.", NamedTextColor.RED));
             }
+            openSpawnerGui(player, holder.locationKey, storage);
         }
     }
 
@@ -350,10 +355,7 @@ final var final_type = type;
             while (remaining > 0) {
                 int batch = Math.min(remaining, maxStack);
                 ItemStack stack = new ItemStack(entry.getKey(), batch);
-                Map<Integer, ItemStack> leftover = player.getInventory().addItem(stack);
-                for (ItemStack drop : leftover.values()) {
-                    player.getWorld().dropItemNaturally(player.getLocation(), drop);
-                }
+                ShopDropGuard.giveItemAtFeetIfFull(player, stack);
                 remaining -= batch;
             }
         }
@@ -450,7 +452,9 @@ final var final_type = type;
     }
 
     private void openTradeGui(Player player1, Player player2) {
-        Inventory inv = Bukkit.createInventory(null, 54, Component.text("Trade: " + player1.getName() + " <-> " + player2.getName()));
+        TradeMenuHolder holder = new TradeMenuHolder();
+        Inventory inv = Bukkit.createInventory(holder, 54, Component.text("Trade: " + player1.getName() + " <-> " + player2.getName()));
+        holder.setInventory(inv);
         TradeSession session = new TradeSession(player1.getUniqueId(), player2.getUniqueId(), inv);
 
         for (int row = 0; row < 6; row++) {
@@ -481,8 +485,12 @@ final var final_type = type;
         if (!(event.getWhoClicked() instanceof Player player)) {
             return;
         }
+        Inventory top = event.getView().getTopInventory();
+        if (!(top.getHolder() instanceof TradeMenuHolder)) {
+            return;
+        }
         TradeSession session = activeSessions.get(player.getUniqueId());
-        if (session == null || !event.getInventory().equals(session.inventory)) {
+        if (session == null || !top.equals(session.inventory)) {
             return;
         }
 
@@ -576,8 +584,6 @@ final var final_type = type;
         if (!(event.getPlayer() instanceof Player player)) {
             return;
         }
-        openSpawnerMenus.remove(player.getUniqueId());
-
         TradeSession session = activeSessions.get(player.getUniqueId());
         if (session == null || !event.getInventory().equals(session.inventory) || session.completed) {
             return;
@@ -628,10 +634,7 @@ final var final_type = type;
 
     private void giveOrDropList(Player player, List<ItemStack> items) {
         for (ItemStack item : items) {
-            Map<Integer, ItemStack> leftover = player.getInventory().addItem(item);
-            for (ItemStack drop : leftover.values()) {
-                player.getWorld().dropItemNaturally(player.getLocation(), drop);
-            }
+            ShopDropGuard.giveItemAtFeetIfFull(player, item);
         }
     }
 
@@ -644,6 +647,37 @@ final var final_type = type;
             }
         }
         return sb.toString().trim();
+    }
+
+    private static final class SpawnerMenuHolder implements InventoryHolder {
+        private final String locationKey;
+        private Inventory inventory;
+
+        private SpawnerMenuHolder(String locationKey) {
+            this.locationKey = locationKey;
+        }
+
+        private void setInventory(Inventory inventory) {
+            this.inventory = inventory;
+        }
+
+        @Override
+        public Inventory getInventory() {
+            return inventory;
+        }
+    }
+
+    private static final class TradeMenuHolder implements InventoryHolder {
+        private Inventory inventory;
+
+        private void setInventory(Inventory inventory) {
+            this.inventory = inventory;
+        }
+
+        @Override
+        public Inventory getInventory() {
+            return inventory;
+        }
     }
 
     private static final class SpawnerStorage {
