@@ -63,8 +63,8 @@ public class DonutTradeFeatures implements Listener, CommandExecutor {
     private void startSpawnerProductionTask() {
         spawnerTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             for (Map.Entry<String, SpawnerStorage> entry : new ArrayList<>(spawnerStorages.entrySet())) {
-                final SpawnerStorage storage = entry.getValue();
-                if (storage.location.getWorld() == null) {
+                SpawnerStorage storage = entry.getValue();
+                if (storage == null || storage.location.getWorld() == null) {
                     continue;
                 }
                 if (!storage.location.getWorld().isChunkLoaded(storage.location.getBlockX() >> 4, storage.location.getBlockZ() >> 4)) {
