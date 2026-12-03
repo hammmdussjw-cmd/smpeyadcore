@@ -12,6 +12,7 @@ import org.bukkit.block.CreatureSpawner;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -135,7 +136,7 @@ public class DonutTradeFeatures implements Listener, CommandExecutor {
                             .decoration(TextDecoration.ITALIC, false)
             );
             lore.add(
-                    Component.text("Right-Click placed spawner to Collect or Sell", NamedTextColor.GRAY)
+                    Component.text("Mine with Silk Touch | Right-Click to Collect/Sell", NamedTextColor.GRAY)
                             .decoration(TextDecoration.ITALIC, false)
             );
             meta.lore(lore);
@@ -153,6 +154,17 @@ public class DonutTradeFeatures implements Listener, CommandExecutor {
             return;
         }
         Player player = event.getPlayer();
+        ItemStack tool = player.getInventory().getItemInMainHand();
+        boolean hasSilkTouch = tool.getEnchantmentLevel(Enchantment.SILK_TOUCH) > 0;
+
+        if (!hasSilkTouch) {
+            event.setCancelled(true);
+            player.sendActionBar(
+                    Component.text("You need Silk Touch to break a spawner!", NamedTextColor.RED)
+            );
+            return;
+        }
+
         String key = locationKey(block.getLocation());
         SpawnerStorage storage = spawnerStorages.remove(key);
 
