@@ -12,6 +12,10 @@ softdepend:
   - floodgate
 
 commands:
+  trade:
+    description: Trade items with another player
+    usage: /trade <player>
+
   help:
     description: Show all commands and their features
     aliases: [commands]
