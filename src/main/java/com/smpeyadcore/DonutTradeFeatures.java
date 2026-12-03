@@ -225,6 +225,7 @@ final var final_block = block;
 final var final_storage = storage;
 final var final_type = type;
         SpawnerStorage final_storage = spawnerStorages.computeIfAbsent(final_key, k -> new SpawnerStorage(final_block.getLocation(), final_type, 0));
+            SpawnerStorage storage = spawnerStorages.get(key);
         storage.entityType = type;
         storage.stackSize += addedCount;
     }
