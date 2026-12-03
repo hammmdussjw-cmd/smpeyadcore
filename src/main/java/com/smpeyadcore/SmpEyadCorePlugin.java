@@ -366,7 +366,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
         ItemMeta meta = original.getItemMeta();
         if (meta == null) return original;
 
-        List<Component> lore = meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
+        java.util.List<Component> lore = meta.lore() != null ? new Arrayjava.util.List<>(meta.lore()) : new Arrayjava.util.List<>();
         double totalWorth = calculateItemSellValue(original);
         if (totalWorth > 0.0) {
             lore.add(Component.empty());
@@ -447,7 +447,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
             ItemMeta meta = icon.getItemMeta();
             if (meta != null) {
                 meta.displayName(Component.text(kit.name().toUpperCase(Locale.ROOT), NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
-                List<Component> lore = new ArrayList<>();
+                java.util.List<Component> lore = new Arrayjava.util.List<>();
                 lore.add(Component.text("Required Rank: " + kit.requiredRank(), NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
                 long left = getKitRemainingCooldown(player, kit);
                 if (left > 0) {
@@ -490,8 +490,8 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
     }
 
     public void openWorthListChestGui(Player player, int page) {
-        List> entries = new ArrayList<>(sellWorthMap.entrySet());
-        entries.sort(Map.Entry.comparingByKey(Comparator.comparing(Enum::name)));
+        List> entries = new Arrayjava.util.List<>(sellWorthMap.entrySet());
+        entries.sort(java.util.Map.Entry.comparingByKey(Comparator.comparing(Enum::name)));
 
         int pageSize = 45;
         int totalPages = Math.max(1, (int) Math.ceil((double) entries.size() / pageSize));
@@ -506,11 +506,11 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
         int start = validPage * pageSize;
         int end = Math.min(entries.size(), start + pageSize);
         for (int i = start; i < end; i++) {
-            Map.Entry<Material, Double> entry = entries.get(i);
+            java.util.Map.Entry<Material, Double> entry = entries.get(i);
             ItemStack stack = new ItemStack(entry.getKey());
             ItemMeta meta = stack.getItemMeta();
             if (meta != null) {
-                List<Component> lore = new ArrayList<>();
+                java.util.List<Component> lore = new Arrayjava.util.List<>();
                 lore.add(Component.text("Sell Worth: $" + formatMoney(entry.getValue()), NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false));
                 lore.add(Component.text("Item: " + entry.getKey().name(), NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
                 meta.lore(lore);
@@ -967,7 +967,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
         void run(CommandSender sender, String[] args);
     }
 
-    private record KitData(String name, String requiredRank, Material icon, long cooldownSeconds, List<ItemStack> items) {}
+    private record KitData(String name, String requiredRank, Material icon, long cooldownSeconds, java.util.List<ItemStack> items) {}
     private record PendingTpa(UUID requesterId, boolean here, long expiresAt) {}
 
     public static class EnderchestHolder implements InventoryHolder {
