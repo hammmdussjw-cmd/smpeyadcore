@@ -63,8 +63,8 @@ public class DonutTradeFeatures implements Listener, CommandExecutor {
 
     private void startSpawnerProductionTask() {
         spawnerTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            for (Map.Entry<String, SpawnerStorage> entry : spawnerStorages.entrySet()) {
-                SpawnerStorage storage = entry.getValue();
+            for (Map.Entry<String, SpawnerStorage> entry : new ArrayList<>(spawnerStorages.entrySet())) {
+                final SpawnerStorage storage = entry.getValue();
                 if (storage.location.getWorld() == null) {
                     continue;
                 }
@@ -221,7 +221,8 @@ public class DonutTradeFeatures implements Listener, CommandExecutor {
         }
 
         String key = locationKey(block.getLocation());
-        SpawnerStorage storage = spawnerStorages.computeIfAbsent(key, k -> new SpawnerStorage(block.getLocation(), type, 0));
+final var final_type = type;
+        SpawnerStorage storage = spawnerStorages.computeIfAbsent(key, k -> new SpawnerStorage(block.getLocation(), final_type, 0));
         storage.entityType = type;
         storage.stackSize += addedCount;
     }
