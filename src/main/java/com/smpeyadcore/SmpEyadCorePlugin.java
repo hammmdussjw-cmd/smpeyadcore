@@ -366,7 +366,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
         ItemMeta meta = original.getItemMeta();
         if (meta == null) return original;
 
-        java.util.List<Component> lore = meta.lore() != null ? new Arrayjava.util.List<>(meta.lore()) : new Arrayjava.util.List<>();
+        java.util.List<Component> lore = meta.lore() != null ? new ArrayList<>(meta.lore()) : new ArrayList<>();
         double totalWorth = calculateItemSellValue(original);
         if (totalWorth > 0.0) {
             lore.add(Component.empty());
@@ -447,7 +447,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
             ItemMeta meta = icon.getItemMeta();
             if (meta != null) {
                 meta.displayName(Component.text(kit.name().toUpperCase(Locale.ROOT), NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
-                java.util.List<Component> lore = new Arrayjava.util.List<>();
+                java.util.List<Component> lore = new ArrayList<>();
                 lore.add(Component.text("Required Rank: " + kit.requiredRank(), NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
                 long left = getKitRemainingCooldown(player, kit);
                 if (left > 0) {
@@ -490,7 +490,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
     }
 
     public void openWorthListChestGui(Player player, int page) {
-        List> entries = new Arrayjava.util.List<>(sellWorthMap.entrySet());
+        List> entries = new ArrayList<>(sellWorthMap.entrySet());
         entries.sort(java.util.Map.Entry.comparingByKey(Comparator.comparing(Enum::name)));
 
         int pageSize = 45;
@@ -510,7 +510,7 @@ public final class SmpEyadCorePlugin extends JavaPlugin implements Listener {
             ItemStack stack = new ItemStack(entry.getKey());
             ItemMeta meta = stack.getItemMeta();
             if (meta != null) {
-                java.util.List<Component> lore = new Arrayjava.util.List<>();
+                java.util.List<Component> lore = new ArrayList<>();
                 lore.add(Component.text("Sell Worth: $" + formatMoney(entry.getValue()), NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false));
                 lore.add(Component.text("Item: " + entry.getKey().name(), NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
                 meta.lore(lore);
